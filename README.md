@@ -51,23 +51,62 @@ npm run build
 php artisan test
 ```
 
-## Docker Quickstart
+## Docker Quickstart (Docker Already Installed)
+
+Run ServiceLog directly from the pre-built multi-arch (`linux/amd64`, `linux/arm64`) GitHub Container Registry image without cloning the repository:
+
+```bash
+mkdir -p ~/servicelog && cd ~/servicelog
+
+cat <<'EOF' > compose.yaml
+services:
+  app:
+    image: ghcr.io/crestanij/servicelog:main
+    env_file:
+      - .env
+    ports:
+      - "${PORT:-8080}:${PORT:-8080}"
+    volumes:
+      - app_data:/data
+      - app_storage:/var/www/html/storage/app
+    restart: unless-stopped
+
+volumes:
+  app_data:
+  app_storage:
+EOF
+
+APP_KEY="base64:$(openssl rand -base64 32)"
+cat <<EOF > .env
+APP_NAME=ServiceLog
+APP_KEY=${APP_KEY}
+APP_URL=http://localhost:8080
+APP_TIMEZONE=Pacific/Auckland
+PORT=8080
+SESSION_LIFETIME=43200
+
+# Optional: enable AI invoice & handwritten logbook scanning (Gemini 2.5 Flash default)
+AI_VISION_DRIVER=gemini
+GEMINI_API_KEY=
+EOF
+
+docker compose up -d
+```
+
+Verify the container is healthy and open `http://localhost:8080` (the first user to register becomes the Administrator, after which public registration closes automatically):
+
+```bash
+curl -fsS "http://127.0.0.1:${PORT:-8080}/up"
+```
+
+To update to the latest image later:
+
+```bash
+cd ~/servicelog && docker compose pull && docker compose up -d
+```
 
 > [!NOTE]
 > **Ubuntu Docker permissions**: After adding your user to the `docker` group with `sudo usermod -aG docker "$USER"`, you must fully log out (`exit`) and reconnect via SSH before running `docker compose` (verify `id` shows `(docker)` to avoid `/var/run/docker.sock` permission errors).
-
-1. Copy the environment file and set an `APP_KEY` and `APP_URL`:
-   ```bash
-   cp .env.example .env
-   # Generate an APP_KEY locally or via Docker:
-   docker run --rm ghcr.io/crestanij/servicelog:main php artisan key:generate --show
-   ```
-2. Update `.env` with your `APP_KEY`, `APP_URL`, optional `PORT` (defaults to `8080`), and optional `GEMINI_API_KEY` for AI invoice/logbook scanning.
-3. Start the container:
-   ```bash
-   docker compose up -d
-   curl -fsS "http://127.0.0.1:${PORT:-8080}/up"
-   ```
 
 > [!TIP]
 > When running on a custom `PORT` (for example `PORT=8081`), `docker compose ps` will still show unmapped `8080/tcp, 9000/tcp` `EXPOSE` metadata alongside your active port binding (`0.0.0.0:8081->8081/tcp`). That is normal Docker image metadata and does not indicate a misconfiguration.

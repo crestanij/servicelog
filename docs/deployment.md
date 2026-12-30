@@ -17,50 +17,52 @@ sudo usermod -aG docker "$USER"
 
 ## 2. Docker Compose Setup
 
-Create a deployment directory on your server with `compose.yaml` and `.env`:
+Create a deployment directory on your server with `compose.yaml` and `.env` (no git clone required):
 
 ```bash
 mkdir -p ~/servicelog && cd ~/servicelog
-curl -fsSLO https://raw.githubusercontent.com/crestanij/servicelog/main/compose.yaml
-curl -fsSLO https://raw.githubusercontent.com/crestanij/servicelog/main/.env.example
-cp .env.example .env
-```
 
-Generate a fresh application key and place it into `.env`:
+cat <<'EOF' > compose.yaml
+services:
+  app:
+    image: ghcr.io/crestanij/servicelog:main
+    env_file:
+      - .env
+    ports:
+      - "${PORT:-8080}:${PORT:-8080}"
+    volumes:
+      - app_data:/data
+      - app_storage:/var/www/html/storage/app
+    restart: unless-stopped
 
-```bash
-docker run --rm ghcr.io/crestanij/servicelog:main php artisan key:generate --show
-```
+volumes:
+  app_data:
+  app_storage:
+EOF
 
-### Core `.env` Variables
-
-```dotenv
+APP_KEY="base64:$(openssl rand -base64 32)"
+cat <<EOF > .env
 APP_NAME=ServiceLog
-APP_ENV=production
-APP_DEBUG=false
-APP_KEY=base64:replace-with-generated-key
-APP_URL=https://servicelog.example.com
+APP_KEY=${APP_KEY}
+APP_URL=http://localhost:8080
 APP_TIMEZONE=Pacific/Auckland
-
 PORT=8080
-
-DB_CONNECTION=sqlite
-DB_DATABASE=/data/database.sqlite
-QUEUE_CONNECTION=database
-SESSION_DRIVER=database
 SESSION_LIFETIME=43200
-SESSION_EXPIRE_ON_CLOSE=false
-# Set true when served exclusively over HTTPS (e.g. Cloudflare Tunnel)
-SESSION_SECURE_COOKIE=true
-```
 
-Start the stack and verify the healthcheck:
+# Optional: set true when served exclusively over HTTPS (e.g. Cloudflare Tunnel)
+# SESSION_SECURE_COOKIE=true
 
-```bash
-docker compose pull
+# Optional: enable AI invoice & handwritten logbook scanning
+AI_VISION_DRIVER=gemini
+GEMINI_API_KEY=
+EOF
+
 docker compose up -d
 curl -fsS "http://127.0.0.1:${PORT:-8080}/up"
 ```
+
+> [!NOTE]
+> The container already defaults to `APP_ENV=production`, `APP_DEBUG=false`, `DB_CONNECTION=sqlite`, `DB_DATABASE=/data/database.sqlite`, `QUEUE_CONNECTION=database`, `SESSION_DRIVER=database`, and `SESSION_EXPIRE_ON_CLOSE=false`, so `.env` only needs your host-specific overrides (`APP_KEY`, `APP_URL`, `PORT`, `APP_TIMEZONE`, and any optional AI/Cloudflare keys).
 
 ### Custom `PORT` & `EXPOSE` Metadata Note
 
