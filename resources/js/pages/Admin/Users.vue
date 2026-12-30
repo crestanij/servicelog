@@ -5,6 +5,7 @@ import Card from '@/components/ui/Card.vue';
 import Dialog from '@/components/ui/Dialog.vue';
 import Input from '@/components/ui/Input.vue';
 import Label from '@/components/ui/Label.vue';
+import AdminLayout from '@/layouts/admin/Layout.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { formatNzDate } from '@/lib/utils';
 import type { SharedPageProps } from '@/types';
@@ -105,6 +106,7 @@ function executeDelete() {
 <template>
     <Head title="Admin · Users" />
     <AppLayout title="Admin · Users">
+        <AdminLayout>
         <div class="min-w-0">
             <h1 class="text-2xl font-semibold tracking-tight">User Management</h1>
             <p class="text-sm text-muted-foreground">
@@ -314,5 +316,6 @@ function executeDelete() {
                 </Button>
             </div>
         </Dialog>
+        </AdminLayout>
     </AppLayout>
 </template>

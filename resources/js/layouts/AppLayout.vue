@@ -6,22 +6,16 @@ import {
     Camera,
     Car,
     Gauge,
-    Info,
     LogOut,
     Menu,
     Moon,
-    Plug,
-    Shield,
+    ShieldCheck,
     Sun,
-    Users,
     Wrench,
     X,
 } from '@lucide/vue';
 import { dashboard, logout } from '@routes/index';
-import { about as adminAbout } from '@routes/admin';
-import { index as adminIntegrationsIndex } from '@routes/admin/integrations';
-import { index as adminLoginLogsIndex } from '@routes/admin/login-logs';
-import { index as adminUsersIndex } from '@routes/admin/users';
+import { index as adminIndex } from '@routes/admin';
 import { index as ingestionsIndex } from '@routes/ingestions';
 import { index as vehiclesIndex } from '@routes/vehicles';
 import { index as workshopsIndex } from '@routes/workshops';
@@ -58,10 +52,7 @@ const mainNav = [
 ];
 
 const adminNav = [
-    { label: 'Users', href: adminUsersIndex.url(), icon: Users },
-    { label: 'Integrations', href: adminIntegrationsIndex.url(), icon: Plug },
-    { label: 'Login Logs', href: adminLoginLogsIndex.url(), icon: Shield },
-    { label: 'About', href: adminAbout.url(), icon: Info },
+    { label: 'Admin', href: adminIndex.url(), icon: ShieldCheck },
 ];
 
 function handleLogout() {
@@ -203,16 +194,19 @@ function handleLogout() {
                         Sign out
                     </button>
                 </div>
-                <div v-if="user?.is_admin" class="grid grid-cols-2 gap-2 border-t border-border pt-3 sm:grid-cols-4">
+                <div v-if="user?.is_admin" class="border-t border-border pt-3">
                     <Link
-                        v-for="item in adminNav"
-                        :key="item.href"
-                        :href="item.href"
-                        class="flex min-h-11 flex-col items-center justify-center gap-1 rounded-md border border-border bg-background px-2 py-2 text-xs font-medium"
+                        :href="adminIndex.url()"
+                        :class="[
+                            'flex min-h-11 items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium transition-colors',
+                            isActive(adminIndex.url())
+                                ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                                : 'border-border bg-background text-foreground',
+                        ]"
                         @click="mobileMenuOpen = false"
                     >
-                        <component :is="item.icon" class="size-4" />
-                        <span>{{ item.label }}</span>
+                        <ShieldCheck class="size-4" />
+                        <span>Admin Area</span>
                     </Link>
                 </div>
             </div>

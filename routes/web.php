@@ -90,6 +90,7 @@ Route::middleware('auth')->group(function (): void {
 
     // Admin Routes
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function (): void {
+        Route::get('/', fn () => redirect()->route('admin.users.index'))->name('index');
         Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
         Route::post('/users', [AdminUserController::class, 'store'])->name('users.store');
         Route::patch('/users/{user}/toggle-admin', [AdminUserController::class, 'toggleAdmin'])->name('users.toggle-admin');

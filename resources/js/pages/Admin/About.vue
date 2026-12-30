@@ -2,6 +2,7 @@
 import Badge from '@/components/ui/Badge.vue';
 import Button from '@/components/ui/Button.vue';
 import Card from '@/components/ui/Card.vue';
+import AdminLayout from '@/layouts/admin/Layout.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, Link } from '@inertiajs/vue3';
 import { Check, Copy, Globe, Info, Plug, Server, Shield, Sparkles, Terminal } from '@lucide/vue';
@@ -73,6 +74,7 @@ async function copyCommand(cmd: string) {
 <template>
     <Head title="Admin · About" />
     <AppLayout title="Admin · About">
+        <AdminLayout>
         <div class="min-w-0">
             <h1 class="text-2xl font-semibold tracking-tight">System &amp; About</h1>
             <p class="text-sm text-muted-foreground">
@@ -232,5 +234,6 @@ async function copyCommand(cmd: string) {
                 </p>
             </div>
         </Card>
+        </AdminLayout>
     </AppLayout>
 </template>

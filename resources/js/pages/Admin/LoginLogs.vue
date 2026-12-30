@@ -3,6 +3,7 @@ import Badge from '@/components/ui/Badge.vue';
 import Card from '@/components/ui/Card.vue';
 import Input from '@/components/ui/Input.vue';
 import Select from '@/components/ui/Select.vue';
+import AdminLayout from '@/layouts/admin/Layout.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head } from '@inertiajs/vue3';
 import { Search, Shield } from '@lucide/vue';
@@ -74,6 +75,7 @@ function formatTimestamp(iso: string | null): string {
 <template>
     <Head title="Admin · Login Logs" />
     <AppLayout title="Admin · Login Logs">
+        <AdminLayout>
         <div class="min-w-0">
             <h1 class="text-2xl font-semibold tracking-tight">Login Audit Logs</h1>
             <p class="text-sm text-muted-foreground">
@@ -180,5 +182,6 @@ function formatTimestamp(iso: string | null): string {
                 </Card>
             </div>
         </template>
+        </AdminLayout>
     </AppLayout>
 </template>

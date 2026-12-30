@@ -5,6 +5,7 @@ import Card from '@/components/ui/Card.vue';
 import Input from '@/components/ui/Input.vue';
 import Label from '@/components/ui/Label.vue';
 import Select from '@/components/ui/Select.vue';
+import AdminLayout from '@/layouts/admin/Layout.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import {
@@ -145,6 +146,7 @@ function handleDisconnect() {
 <template>
     <Head title="Admin · Integrations" />
     <AppLayout title="Admin · Integrations">
+        <AdminLayout>
         <div class="min-w-0">
             <h1 class="text-2xl font-semibold tracking-tight">Integrations</h1>
             <p class="text-sm text-muted-foreground">
@@ -366,5 +368,6 @@ function handleDisconnect() {
                 </form>
             </Card>
         </div>
+        </AdminLayout>
     </AppLayout>
 </template>
