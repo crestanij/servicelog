@@ -3,11 +3,16 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Services\PlateLookup\CarJamMcpClient;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class AdminAboutController extends Controller
 {
+    public function __construct(
+        private readonly CarJamMcpClient $carJamMcp,
+    ) {}
+
     public function index(): Response
     {
         $driver = (string) config('services.ai_vision.driver', 'gemini');
@@ -31,7 +36,9 @@ class AdminAboutController extends Controller
                 'cloudflareAccessEnabled' => (bool) config('services.cloudflare_access.enabled'),
                 'aiVisionDriver' => $driver,
                 'aiVisionConfigured' => $aiConfigured,
-                'plateLookupAutoFetch' => (bool) config('services.plate_lookup.auto_fetch'),
+                'plateLookupAutoFetch' => $this->carJamMcp->isScraperFallbackEnabled(),
+                'carjamMcpConfigured' => $this->carJamMcp->isConfigured(),
+                'carjamMcpAuthMode' => $this->carJamMcp->resolveActiveAuthMode(),
                 'carjamApiConfigured' => filled(config('services.plate_lookup.carjam_api_key')),
                 'timezone' => config('app.timezone', 'Pacific/Auckland'),
             ],

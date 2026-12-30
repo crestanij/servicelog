@@ -8,8 +8,8 @@ import Select from '@/components/ui/Select.vue';
 import Textarea from '@/components/ui/Textarea.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { formatKm, formatNzDate } from '@/lib/utils';
-import { FUEL_TYPES } from '@/types';
-import { Head, Link, useForm } from '@inertiajs/vue3';
+import { FUEL_TYPES, type SharedPageProps } from '@/types';
+import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
 import {
     AlertTriangle,
     ArrowLeft,
@@ -31,6 +31,7 @@ import {
     Wrench,
     X,
 } from '@lucide/vue';
+import { index as adminIntegrationsIndex } from '@routes/admin/integrations';
 import {
     lookup as plateLookup,
     parseImage as plateParseImage,
@@ -113,9 +114,13 @@ const props = defineProps<{
     prefillPlate: string;
     bookmarkletText: string;
     aiConfigured: boolean;
+    carjamMcpConfigured: boolean;
     carjamApiConfigured: boolean;
     appUrl: string;
 }>();
+
+const page = usePage<SharedPageProps>();
+const isAdmin = computed(() => Boolean(page.props.auth.user?.is_admin));
 
 const axiosConfig = {
     withCredentials: true,
@@ -236,8 +241,9 @@ function populateReviewFromPayload(data: PlateLookupResponse) {
         }
     }
 
-    if (data.requires_guided_import) {
-        guidedOpen.value = true;
+    // Keep optional paste/photo import drawer tucked away so fallback goes cleanly to manual entry
+    if (data.found) {
+        guidedOpen.value = false;
     }
 
     const items: ReviewFieldItem[] = [];
@@ -313,8 +319,7 @@ async function handlePlateLookup() {
     } catch {
         lookupTone.value = 'warning';
         lookupMessage.value =
-            'Could not reach lookup service. Use the Guided Free Import below to copy from CarJam or RightCar.';
-        guidedOpen.value = true;
+            'Could not reach lookup service. Enter the vehicle details manually below, or expand More Import Options.';
     } finally {
         lookupLoading.value = false;
     }
@@ -489,12 +494,19 @@ onMounted(() => {
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
                             <Sparkles class="size-4 text-emerald-600 dark:text-emerald-400" />
-                            <h2 class="text-base font-semibold">Hybrid Free NZ Plate Lookup</h2>
+                            <h2 class="text-base font-semibold">NZ Number Plate Lookup</h2>
                         </div>
                         <div class="flex flex-wrap items-center gap-1.5">
-                            <Badge v-if="carjamApiConfigured" variant="success">CarJam API Active</Badge>
-                            <Badge v-else variant="secondary">Free Guided Mode</Badge>
-                            <Badge v-if="aiConfigured" variant="outline">AI Vision Ready</Badge>
+                            <Badge v-if="carjamMcpConfigured" variant="success">CarJam MCP Active</Badge>
+                            <Badge v-else-if="carjamApiConfigured" variant="success">CarJam API Active</Badge>
+                            <Badge v-else variant="secondary">Auto Lookup + Manual</Badge>
+                            <Link
+                                v-if="isAdmin && !carjamMcpConfigured"
+                                :href="adminIntegrationsIndex.url()"
+                                class="text-xs font-medium text-emerald-600 hover:underline dark:text-emerald-400"
+                            >
+                                Configure CarJam MCP →
+                            </Link>
                         </div>
                     </div>
 
@@ -526,7 +538,7 @@ onMounted(() => {
                             @click="guidedOpen = !guidedOpen"
                         >
                             <ClipboardPaste class="size-4" />
-                            Guided Free Import
+                            More Import Options
                             <ChevronUp v-if="guidedOpen" class="size-4" />
                             <ChevronDown v-else class="size-4" />
                         </Button>

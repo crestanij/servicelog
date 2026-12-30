@@ -168,17 +168,17 @@ OLLAMA_VISION_MODEL=llama3.2-vision
 
 If no AI key is configured, ServiceLog still works completely: uploaded scans skip extraction and open directly in side-by-side manual entry mode.
 
-## 6. Optional CarJam API Configuration
+## 6. CarJam MCP Plate Lookup (Admin UI — No `.env` Required)
 
-NZ plate lookup works out of the box for free via **CarJam / RightCar Guided Import** (deterministic copy-paste parser). If you have an official CarJam API key, you can enable direct automated lookups:
+ServiceLog uses a 3-tier NZ plate lookup waterfall:
+1. **Primary — CarJam MCP** (`https://www.carjam.co.nz/mcp/`)
+2. **Secondary — Polite public scraper fallback**
+3. **Tertiary — Manual entry**
 
-```dotenv
-PLATE_LOOKUP_AUTO_FETCH=true
-CARJAM_API_KEY=your-carjam-api-key
-CARJAM_TEST_MODE=false
-```
-
-Set `PLATE_LOOKUP_AUTO_FETCH=false` if you prefer to skip best-effort public fetches and go straight to Guided Import when no API key is set.
+Administrators can configure CarJam MCP directly in the web UI at **Admin → Integrations** (`/admin/integrations`) without touching `.env` or a terminal:
+- **Option 1 — Free CarJam Account (OAuth 2.1)**: Click **Connect CarJam Account**, sign in once with your standard CarJam account, and ServiceLog stores the encrypted access & refresh tokens in SQLite (`/data/database.sqlite`) and refreshes them automatically in the background.
+- **Option 2 — Developer API Key / Bearer Token**: Paste a CarJam `API-KEY` or static Bearer token into **Admin → Integrations** (encrypted at rest via `APP_KEY`).
+- Optional headless `.env` fallback variables (`CARJAM_MCP_API_KEY`, `CARJAM_MCP_ACCESS_TOKEN`, `PLATE_LOOKUP_AUTO_FETCH`) remain supported if you prefer environment-based provisioning.
 
 ## 7. Android PWA Installation
 

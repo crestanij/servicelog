@@ -1,9 +1,10 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../wayfinder'
 import users from './users'
 import loginLogs from './login-logs'
+import integrations from './integrations'
 /**
 * @see \App\Http\Controllers\Admin\AdminAboutController::about
- * @see app/Http/Controllers/Admin/AdminAboutController.php:11
+ * @see app/Http/Controllers/Admin/AdminAboutController.php:16
  * @route '/admin/about'
  */
 export const about = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -18,7 +19,7 @@ about.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\AdminAboutController::about
- * @see app/Http/Controllers/Admin/AdminAboutController.php:11
+ * @see app/Http/Controllers/Admin/AdminAboutController.php:16
  * @route '/admin/about'
  */
 about.url = (options?: RouteQueryOptions) => {
@@ -27,7 +28,7 @@ about.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Admin\AdminAboutController::about
- * @see app/Http/Controllers/Admin/AdminAboutController.php:11
+ * @see app/Http/Controllers/Admin/AdminAboutController.php:16
  * @route '/admin/about'
  */
 about.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -36,7 +37,7 @@ about.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Admin\AdminAboutController::about
- * @see app/Http/Controllers/Admin/AdminAboutController.php:11
+ * @see app/Http/Controllers/Admin/AdminAboutController.php:16
  * @route '/admin/about'
  */
 about.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -46,7 +47,7 @@ about.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Admin\AdminAboutController::about
- * @see app/Http/Controllers/Admin/AdminAboutController.php:11
+ * @see app/Http/Controllers/Admin/AdminAboutController.php:16
  * @route '/admin/about'
  */
     const aboutForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -56,7 +57,7 @@ about.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Admin\AdminAboutController::about
- * @see app/Http/Controllers/Admin/AdminAboutController.php:11
+ * @see app/Http/Controllers/Admin/AdminAboutController.php:16
  * @route '/admin/about'
  */
         aboutForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -65,7 +66,7 @@ about.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Admin\AdminAboutController::about
- * @see app/Http/Controllers/Admin/AdminAboutController.php:11
+ * @see app/Http/Controllers/Admin/AdminAboutController.php:16
  * @route '/admin/about'
  */
         aboutForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -82,6 +83,7 @@ about.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 const admin = {
     users: Object.assign(users, users),
 loginLogs: Object.assign(loginLogs, loginLogs),
+integrations: Object.assign(integrations, integrations),
 about: Object.assign(about, about),
 }
 

@@ -10,6 +10,7 @@ import {
     LogOut,
     Menu,
     Moon,
+    Plug,
     Shield,
     Sun,
     Users,
@@ -18,6 +19,7 @@ import {
 } from '@lucide/vue';
 import { dashboard, logout } from '@routes/index';
 import { about as adminAbout } from '@routes/admin';
+import { index as adminIntegrationsIndex } from '@routes/admin/integrations';
 import { index as adminLoginLogsIndex } from '@routes/admin/login-logs';
 import { index as adminUsersIndex } from '@routes/admin/users';
 import { index as ingestionsIndex } from '@routes/ingestions';
@@ -57,6 +59,7 @@ const mainNav = [
 
 const adminNav = [
     { label: 'Users', href: adminUsersIndex.url(), icon: Users },
+    { label: 'Integrations', href: adminIntegrationsIndex.url(), icon: Plug },
     { label: 'Login Logs', href: adminLoginLogsIndex.url(), icon: Shield },
     { label: 'About', href: adminAbout.url(), icon: Info },
 ];
@@ -200,7 +203,7 @@ function handleLogout() {
                         Sign out
                     </button>
                 </div>
-                <div v-if="user?.is_admin" class="grid grid-cols-3 gap-2 border-t border-border pt-3">
+                <div v-if="user?.is_admin" class="grid grid-cols-2 gap-2 border-t border-border pt-3 sm:grid-cols-4">
                     <Link
                         v-for="item in adminNav"
                         :key="item.href"

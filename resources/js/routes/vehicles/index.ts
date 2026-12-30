@@ -157,7 +157,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     create.form = createForm
 /**
 * @see \App\Http\Controllers\VehicleController::store
- * @see app/Http/Controllers/VehicleController.php:81
+ * @see app/Http/Controllers/VehicleController.php:84
  * @route '/vehicles'
  */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -172,7 +172,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\VehicleController::store
- * @see app/Http/Controllers/VehicleController.php:81
+ * @see app/Http/Controllers/VehicleController.php:84
  * @route '/vehicles'
  */
 store.url = (options?: RouteQueryOptions) => {
@@ -181,7 +181,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\VehicleController::store
- * @see app/Http/Controllers/VehicleController.php:81
+ * @see app/Http/Controllers/VehicleController.php:84
  * @route '/vehicles'
  */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -191,7 +191,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\VehicleController::store
- * @see app/Http/Controllers/VehicleController.php:81
+ * @see app/Http/Controllers/VehicleController.php:84
  * @route '/vehicles'
  */
     const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -201,7 +201,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\VehicleController::store
- * @see app/Http/Controllers/VehicleController.php:81
+ * @see app/Http/Controllers/VehicleController.php:84
  * @route '/vehicles'
  */
         storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -212,7 +212,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     store.form = storeForm
 /**
 * @see \App\Http\Controllers\VehicleController::show
- * @see app/Http/Controllers/VehicleController.php:191
+ * @see app/Http/Controllers/VehicleController.php:194
  * @route '/vehicles/{vehicle}'
  */
 export const show = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -227,7 +227,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\VehicleController::show
- * @see app/Http/Controllers/VehicleController.php:191
+ * @see app/Http/Controllers/VehicleController.php:194
  * @route '/vehicles/{vehicle}'
  */
 show.url = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -260,7 +260,7 @@ show.url = (args: { vehicle: number | { id: number } } | [vehicle: number | { id
 
 /**
 * @see \App\Http\Controllers\VehicleController::show
- * @see app/Http/Controllers/VehicleController.php:191
+ * @see app/Http/Controllers/VehicleController.php:194
  * @route '/vehicles/{vehicle}'
  */
 show.get = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -269,7 +269,7 @@ show.get = (args: { vehicle: number | { id: number } } | [vehicle: number | { id
 })
 /**
 * @see \App\Http\Controllers\VehicleController::show
- * @see app/Http/Controllers/VehicleController.php:191
+ * @see app/Http/Controllers/VehicleController.php:194
  * @route '/vehicles/{vehicle}'
  */
 show.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -279,7 +279,7 @@ show.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { i
 
     /**
 * @see \App\Http\Controllers\VehicleController::show
- * @see app/Http/Controllers/VehicleController.php:191
+ * @see app/Http/Controllers/VehicleController.php:194
  * @route '/vehicles/{vehicle}'
  */
     const showForm = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -289,7 +289,7 @@ show.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { i
 
             /**
 * @see \App\Http\Controllers\VehicleController::show
- * @see app/Http/Controllers/VehicleController.php:191
+ * @see app/Http/Controllers/VehicleController.php:194
  * @route '/vehicles/{vehicle}'
  */
         showForm.get = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -298,7 +298,7 @@ show.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { i
         })
             /**
 * @see \App\Http\Controllers\VehicleController::show
- * @see app/Http/Controllers/VehicleController.php:191
+ * @see app/Http/Controllers/VehicleController.php:194
  * @route '/vehicles/{vehicle}'
  */
         showForm.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -314,7 +314,7 @@ show.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { i
     show.form = showForm
 /**
 * @see \App\Http\Controllers\VehicleController::edit
- * @see app/Http/Controllers/VehicleController.php:261
+ * @see app/Http/Controllers/VehicleController.php:264
  * @route '/vehicles/{vehicle}/edit'
  */
 export const edit = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -329,7 +329,7 @@ edit.definition = {
 
 /**
 * @see \App\Http\Controllers\VehicleController::edit
- * @see app/Http/Controllers/VehicleController.php:261
+ * @see app/Http/Controllers/VehicleController.php:264
  * @route '/vehicles/{vehicle}/edit'
  */
 edit.url = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -362,7 +362,7 @@ edit.url = (args: { vehicle: number | { id: number } } | [vehicle: number | { id
 
 /**
 * @see \App\Http\Controllers\VehicleController::edit
- * @see app/Http/Controllers/VehicleController.php:261
+ * @see app/Http/Controllers/VehicleController.php:264
  * @route '/vehicles/{vehicle}/edit'
  */
 edit.get = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -371,7 +371,7 @@ edit.get = (args: { vehicle: number | { id: number } } | [vehicle: number | { id
 })
 /**
 * @see \App\Http\Controllers\VehicleController::edit
- * @see app/Http/Controllers/VehicleController.php:261
+ * @see app/Http/Controllers/VehicleController.php:264
  * @route '/vehicles/{vehicle}/edit'
  */
 edit.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -381,7 +381,7 @@ edit.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { i
 
     /**
 * @see \App\Http\Controllers\VehicleController::edit
- * @see app/Http/Controllers/VehicleController.php:261
+ * @see app/Http/Controllers/VehicleController.php:264
  * @route '/vehicles/{vehicle}/edit'
  */
     const editForm = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -391,7 +391,7 @@ edit.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { i
 
             /**
 * @see \App\Http\Controllers\VehicleController::edit
- * @see app/Http/Controllers/VehicleController.php:261
+ * @see app/Http/Controllers/VehicleController.php:264
  * @route '/vehicles/{vehicle}/edit'
  */
         editForm.get = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -400,7 +400,7 @@ edit.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { i
         })
             /**
 * @see \App\Http\Controllers\VehicleController::edit
- * @see app/Http/Controllers/VehicleController.php:261
+ * @see app/Http/Controllers/VehicleController.php:264
  * @route '/vehicles/{vehicle}/edit'
  */
         editForm.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -416,7 +416,7 @@ edit.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { i
     edit.form = editForm
 /**
 * @see \App\Http\Controllers\VehicleController::update
- * @see app/Http/Controllers/VehicleController.php:272
+ * @see app/Http/Controllers/VehicleController.php:275
  * @route '/vehicles/{vehicle}'
  */
 export const update = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -431,7 +431,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\VehicleController::update
- * @see app/Http/Controllers/VehicleController.php:272
+ * @see app/Http/Controllers/VehicleController.php:275
  * @route '/vehicles/{vehicle}'
  */
 update.url = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -464,7 +464,7 @@ update.url = (args: { vehicle: number | { id: number } } | [vehicle: number | { 
 
 /**
 * @see \App\Http\Controllers\VehicleController::update
- * @see app/Http/Controllers/VehicleController.php:272
+ * @see app/Http/Controllers/VehicleController.php:275
  * @route '/vehicles/{vehicle}'
  */
 update.put = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -474,7 +474,7 @@ update.put = (args: { vehicle: number | { id: number } } | [vehicle: number | { 
 
     /**
 * @see \App\Http\Controllers\VehicleController::update
- * @see app/Http/Controllers/VehicleController.php:272
+ * @see app/Http/Controllers/VehicleController.php:275
  * @route '/vehicles/{vehicle}'
  */
     const updateForm = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -489,7 +489,7 @@ update.put = (args: { vehicle: number | { id: number } } | [vehicle: number | { 
 
             /**
 * @see \App\Http\Controllers\VehicleController::update
- * @see app/Http/Controllers/VehicleController.php:272
+ * @see app/Http/Controllers/VehicleController.php:275
  * @route '/vehicles/{vehicle}'
  */
         updateForm.put = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -505,7 +505,7 @@ update.put = (args: { vehicle: number | { id: number } } | [vehicle: number | { 
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\VehicleController::destroy
- * @see app/Http/Controllers/VehicleController.php:321
+ * @see app/Http/Controllers/VehicleController.php:324
  * @route '/vehicles/{vehicle}'
  */
 export const destroy = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -520,7 +520,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\VehicleController::destroy
- * @see app/Http/Controllers/VehicleController.php:321
+ * @see app/Http/Controllers/VehicleController.php:324
  * @route '/vehicles/{vehicle}'
  */
 destroy.url = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -553,7 +553,7 @@ destroy.url = (args: { vehicle: number | { id: number } } | [vehicle: number | {
 
 /**
 * @see \App\Http\Controllers\VehicleController::destroy
- * @see app/Http/Controllers/VehicleController.php:321
+ * @see app/Http/Controllers/VehicleController.php:324
  * @route '/vehicles/{vehicle}'
  */
 destroy.delete = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -563,7 +563,7 @@ destroy.delete = (args: { vehicle: number | { id: number } } | [vehicle: number 
 
     /**
 * @see \App\Http\Controllers\VehicleController::destroy
- * @see app/Http/Controllers/VehicleController.php:321
+ * @see app/Http/Controllers/VehicleController.php:324
  * @route '/vehicles/{vehicle}'
  */
     const destroyForm = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -578,7 +578,7 @@ destroy.delete = (args: { vehicle: number | { id: number } } | [vehicle: number 
 
             /**
 * @see \App\Http\Controllers\VehicleController::destroy
- * @see app/Http/Controllers/VehicleController.php:321
+ * @see app/Http/Controllers/VehicleController.php:324
  * @route '/vehicles/{vehicle}'
  */
         destroyForm.delete = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -594,7 +594,7 @@ destroy.delete = (args: { vehicle: number | { id: number } } | [vehicle: number 
     destroy.form = destroyForm
 /**
 * @see \App\Http\Controllers\VehicleController::photo
- * @see app/Http/Controllers/VehicleController.php:334
+ * @see app/Http/Controllers/VehicleController.php:337
  * @route '/vehicles/{vehicle}/photo'
  */
 export const photo = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -609,7 +609,7 @@ photo.definition = {
 
 /**
 * @see \App\Http\Controllers\VehicleController::photo
- * @see app/Http/Controllers/VehicleController.php:334
+ * @see app/Http/Controllers/VehicleController.php:337
  * @route '/vehicles/{vehicle}/photo'
  */
 photo.url = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -642,7 +642,7 @@ photo.url = (args: { vehicle: number | { id: number } } | [vehicle: number | { i
 
 /**
 * @see \App\Http\Controllers\VehicleController::photo
- * @see app/Http/Controllers/VehicleController.php:334
+ * @see app/Http/Controllers/VehicleController.php:337
  * @route '/vehicles/{vehicle}/photo'
  */
 photo.get = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -651,7 +651,7 @@ photo.get = (args: { vehicle: number | { id: number } } | [vehicle: number | { i
 })
 /**
 * @see \App\Http\Controllers\VehicleController::photo
- * @see app/Http/Controllers/VehicleController.php:334
+ * @see app/Http/Controllers/VehicleController.php:337
  * @route '/vehicles/{vehicle}/photo'
  */
 photo.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -661,7 +661,7 @@ photo.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { 
 
     /**
 * @see \App\Http\Controllers\VehicleController::photo
- * @see app/Http/Controllers/VehicleController.php:334
+ * @see app/Http/Controllers/VehicleController.php:337
  * @route '/vehicles/{vehicle}/photo'
  */
     const photoForm = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -671,7 +671,7 @@ photo.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { 
 
             /**
 * @see \App\Http\Controllers\VehicleController::photo
- * @see app/Http/Controllers/VehicleController.php:334
+ * @see app/Http/Controllers/VehicleController.php:337
  * @route '/vehicles/{vehicle}/photo'
  */
         photoForm.get = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -680,7 +680,7 @@ photo.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { 
         })
             /**
 * @see \App\Http\Controllers\VehicleController::photo
- * @see app/Http/Controllers/VehicleController.php:334
+ * @see app/Http/Controllers/VehicleController.php:337
  * @route '/vehicles/{vehicle}/photo'
  */
         photoForm.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -696,7 +696,7 @@ photo.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { 
     photo.form = photoForm
 /**
 * @see \App\Http\Controllers\VehicleController::dossier
- * @see app/Http/Controllers/VehicleController.php:343
+ * @see app/Http/Controllers/VehicleController.php:346
  * @route '/vehicles/{vehicle}/dossier'
  */
 export const dossier = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -711,7 +711,7 @@ dossier.definition = {
 
 /**
 * @see \App\Http\Controllers\VehicleController::dossier
- * @see app/Http/Controllers/VehicleController.php:343
+ * @see app/Http/Controllers/VehicleController.php:346
  * @route '/vehicles/{vehicle}/dossier'
  */
 dossier.url = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -744,7 +744,7 @@ dossier.url = (args: { vehicle: number | { id: number } } | [vehicle: number | {
 
 /**
 * @see \App\Http\Controllers\VehicleController::dossier
- * @see app/Http/Controllers/VehicleController.php:343
+ * @see app/Http/Controllers/VehicleController.php:346
  * @route '/vehicles/{vehicle}/dossier'
  */
 dossier.get = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -753,7 +753,7 @@ dossier.get = (args: { vehicle: number | { id: number } } | [vehicle: number | {
 })
 /**
 * @see \App\Http\Controllers\VehicleController::dossier
- * @see app/Http/Controllers/VehicleController.php:343
+ * @see app/Http/Controllers/VehicleController.php:346
  * @route '/vehicles/{vehicle}/dossier'
  */
 dossier.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -763,7 +763,7 @@ dossier.head = (args: { vehicle: number | { id: number } } | [vehicle: number | 
 
     /**
 * @see \App\Http\Controllers\VehicleController::dossier
- * @see app/Http/Controllers/VehicleController.php:343
+ * @see app/Http/Controllers/VehicleController.php:346
  * @route '/vehicles/{vehicle}/dossier'
  */
     const dossierForm = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -773,7 +773,7 @@ dossier.head = (args: { vehicle: number | { id: number } } | [vehicle: number | 
 
             /**
 * @see \App\Http\Controllers\VehicleController::dossier
- * @see app/Http/Controllers/VehicleController.php:343
+ * @see app/Http/Controllers/VehicleController.php:346
  * @route '/vehicles/{vehicle}/dossier'
  */
         dossierForm.get = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -782,7 +782,7 @@ dossier.head = (args: { vehicle: number | { id: number } } | [vehicle: number | 
         })
             /**
 * @see \App\Http\Controllers\VehicleController::dossier
- * @see app/Http/Controllers/VehicleController.php:343
+ * @see app/Http/Controllers/VehicleController.php:346
  * @route '/vehicles/{vehicle}/dossier'
  */
         dossierForm.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -798,7 +798,7 @@ dossier.head = (args: { vehicle: number | { id: number } } | [vehicle: number | 
     dossier.form = dossierForm
 /**
 * @see \App\Http\Controllers\VehicleController::ics
- * @see app/Http/Controllers/VehicleController.php:389
+ * @see app/Http/Controllers/VehicleController.php:392
  * @route '/vehicles/{vehicle}/compliance.ics'
  */
 export const ics = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -813,7 +813,7 @@ ics.definition = {
 
 /**
 * @see \App\Http\Controllers\VehicleController::ics
- * @see app/Http/Controllers/VehicleController.php:389
+ * @see app/Http/Controllers/VehicleController.php:392
  * @route '/vehicles/{vehicle}/compliance.ics'
  */
 ics.url = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -846,7 +846,7 @@ ics.url = (args: { vehicle: number | { id: number } } | [vehicle: number | { id:
 
 /**
 * @see \App\Http\Controllers\VehicleController::ics
- * @see app/Http/Controllers/VehicleController.php:389
+ * @see app/Http/Controllers/VehicleController.php:392
  * @route '/vehicles/{vehicle}/compliance.ics'
  */
 ics.get = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -855,7 +855,7 @@ ics.get = (args: { vehicle: number | { id: number } } | [vehicle: number | { id:
 })
 /**
 * @see \App\Http\Controllers\VehicleController::ics
- * @see app/Http/Controllers/VehicleController.php:389
+ * @see app/Http/Controllers/VehicleController.php:392
  * @route '/vehicles/{vehicle}/compliance.ics'
  */
 ics.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -865,7 +865,7 @@ ics.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { id
 
     /**
 * @see \App\Http\Controllers\VehicleController::ics
- * @see app/Http/Controllers/VehicleController.php:389
+ * @see app/Http/Controllers/VehicleController.php:392
  * @route '/vehicles/{vehicle}/compliance.ics'
  */
     const icsForm = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -875,7 +875,7 @@ ics.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { id
 
             /**
 * @see \App\Http\Controllers\VehicleController::ics
- * @see app/Http/Controllers/VehicleController.php:389
+ * @see app/Http/Controllers/VehicleController.php:392
  * @route '/vehicles/{vehicle}/compliance.ics'
  */
         icsForm.get = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -884,7 +884,7 @@ ics.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { id
         })
             /**
 * @see \App\Http\Controllers\VehicleController::ics
- * @see app/Http/Controllers/VehicleController.php:389
+ * @see app/Http/Controllers/VehicleController.php:392
  * @route '/vehicles/{vehicle}/compliance.ics'
  */
         icsForm.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

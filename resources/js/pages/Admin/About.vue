@@ -3,8 +3,9 @@ import Badge from '@/components/ui/Badge.vue';
 import Button from '@/components/ui/Button.vue';
 import Card from '@/components/ui/Card.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
-import { Head } from '@inertiajs/vue3';
-import { Check, Copy, Globe, Info, Server, Shield, Sparkles, Terminal } from '@lucide/vue';
+import { Head, Link } from '@inertiajs/vue3';
+import { Check, Copy, Globe, Info, Plug, Server, Shield, Sparkles, Terminal } from '@lucide/vue';
+import { index as adminIntegrationsIndex } from '@routes/admin/integrations';
 import { ref } from 'vue';
 
 interface SystemInfo {
@@ -19,6 +20,8 @@ interface SystemInfo {
     aiVisionDriver: string;
     aiVisionConfigured: boolean;
     plateLookupAutoFetch: boolean;
+    carjamMcpConfigured: boolean;
+    carjamMcpAuthMode: string;
     carjamApiConfigured: boolean;
     timezone: string;
 }
@@ -158,18 +161,25 @@ async function copyCommand(cmd: string) {
                             </dd>
                         </div>
                         <div class="flex items-center justify-between gap-4 py-2.5">
-                            <dt class="text-muted-foreground">NZ Plate Auto-Fetch</dt>
-                            <dd>
-                                <Badge :variant="system.plateLookupAutoFetch ? 'success' : 'secondary'">
-                                    {{ system.plateLookupAutoFetch ? 'Enabled' : 'Manual only' }}
+                            <dt class="text-muted-foreground">CarJam MCP (Primary Lookup)</dt>
+                            <dd class="flex items-center gap-2">
+                                <Badge :variant="system.carjamMcpConfigured ? 'success' : 'warning'">
+                                    {{ system.carjamMcpConfigured ? `Connected (${system.carjamMcpAuthMode})` : 'Not connected' }}
                                 </Badge>
+                                <Link
+                                    :href="adminIntegrationsIndex.url()"
+                                    class="inline-flex items-center gap-1 text-xs font-medium text-emerald-600 hover:underline dark:text-emerald-400"
+                                >
+                                    <Plug class="size-3" />
+                                    Configure
+                                </Link>
                             </dd>
                         </div>
                         <div class="flex items-center justify-between gap-4 py-2.5 last:pb-0">
-                            <dt class="text-muted-foreground">CarJam API Key</dt>
+                            <dt class="text-muted-foreground">Public Scraper Fallback</dt>
                             <dd>
-                                <Badge :variant="system.carjamApiConfigured ? 'success' : 'secondary'">
-                                    {{ system.carjamApiConfigured ? 'Configured' : 'Fallback scraper' }}
+                                <Badge :variant="system.plateLookupAutoFetch ? 'success' : 'secondary'">
+                                    {{ system.plateLookupAutoFetch ? 'Enabled' : 'Disabled' }}
                                 </Badge>
                             </dd>
                         </div>

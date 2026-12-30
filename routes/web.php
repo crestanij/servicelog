@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminAboutController;
+use App\Http\Controllers\Admin\AdminIntegrationController;
 use App\Http\Controllers\Admin\AdminLoginLogController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
@@ -95,6 +96,12 @@ Route::middleware('auth')->group(function (): void {
         Route::patch('/users/{user}/reset-password', [AdminUserController::class, 'resetPassword'])->name('users.reset-password');
         Route::delete('/users/{user}', [AdminUserController::class, 'destroy'])->name('users.destroy');
         Route::get('/login-logs', [AdminLoginLogController::class, 'index'])->name('login-logs.index');
+        Route::get('/integrations', [AdminIntegrationController::class, 'index'])->name('integrations.index');
+        Route::post('/integrations/carjam/oauth/start', [AdminIntegrationController::class, 'startOAuth'])->name('integrations.carjam.oauth-start');
+        Route::get('/integrations/carjam/oauth/callback', [AdminIntegrationController::class, 'oauthCallback'])->name('integrations.carjam.callback');
+        Route::post('/integrations/carjam/credentials', [AdminIntegrationController::class, 'saveCredentials'])->name('integrations.carjam.credentials');
+        Route::post('/integrations/carjam/test', [AdminIntegrationController::class, 'test'])->name('integrations.carjam.test');
+        Route::delete('/integrations/carjam', [AdminIntegrationController::class, 'disconnect'])->name('integrations.carjam.disconnect');
         Route::get('/about', [AdminAboutController::class, 'index'])->name('about');
     });
 });

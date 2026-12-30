@@ -65,6 +65,9 @@ return [
     ],
 
     'plate_lookup' => [
+        'mcp_url' => env('CARJAM_MCP_URL', 'https://www.carjam.co.nz/mcp/'),
+        'mcp_api_key' => env('CARJAM_MCP_API_KEY'),
+        'mcp_access_token' => env('CARJAM_MCP_ACCESS_TOKEN'),
         'auto_fetch' => (bool) env('PLATE_LOOKUP_AUTO_FETCH', true),
         'carjam_api_key' => env('CARJAM_API_KEY'),
         'carjam_test_mode' => (bool) env('CARJAM_TEST_MODE', false),

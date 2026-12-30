@@ -69,10 +69,13 @@ class VehicleController extends Controller
 
     public function create(Request $request): Response
     {
+        $mcp = app(\App\Services\PlateLookup\CarJamMcpClient::class);
+
         return Inertia::render('Vehicles/Create', [
             'prefillPlate' => $request->string('plate')->toString(),
             'bookmarkletText' => $request->string('import_text')->toString(),
             'aiConfigured' => app(\App\Services\Ingestion\DocumentExtractionService::class)->isConfigured(),
+            'carjamMcpConfigured' => $mcp->isConfigured(),
             'carjamApiConfigured' => filled(config('services.plate_lookup.carjam_api_key')),
             'appUrl' => rtrim((string) config('app.url'), '/'),
         ]);
