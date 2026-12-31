@@ -1,8 +1,10 @@
-const CACHE_NAME = 'servicelog-shell-v1';
-const PRECACHE_URLS = ['/offline.html', '/manifest.webmanifest', '/icons/icon-192.png'];
+const CACHE_NAME = 'fleet-chassis-shell-v1';
+const PRECACHE_URLS = ['/offline.html', '/manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS)));
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS).catch(() => {}))
+  );
   self.skipWaiting();
 });
 
@@ -25,6 +27,7 @@ self.addEventListener('fetch', (event) => {
     url.pathname === '/up' ||
     url.pathname === '/login' ||
     url.pathname === '/logout' ||
+    url.pathname.startsWith('/admin/backups/') ||
     url.pathname.endsWith('/poll') ||
     request.headers.get('X-Inertia')
   ) {

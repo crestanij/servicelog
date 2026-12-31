@@ -1,11 +1,6 @@
 <?php
 
-use App\Http\Controllers\Admin\AdminAboutController;
 use App\Http\Controllers\Admin\AdminIntegrationController;
-use App\Http\Controllers\Admin\AdminLoginLogController;
-use App\Http\Controllers\Admin\AdminUserController;
-use App\Http\Controllers\Auth\AuthenticatedSessionController;
-use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MaintenanceScheduleController;
 use App\Http\Controllers\OdometerReadingController;
@@ -17,16 +12,7 @@ use App\Http\Controllers\VehicleController;
 use App\Http\Controllers\WorkshopController;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware('guest')->group(function (): void {
-    Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
-    Route::post('/login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
-    Route::get('/register', [RegisteredUserController::class, 'create'])->name('register');
-    Route::post('/register', [RegisteredUserController::class, 'store'])->name('register.store');
-});
-
 Route::middleware('auth')->group(function (): void {
-    Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
-
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     // Vehicles
@@ -88,21 +74,13 @@ Route::middleware('auth')->group(function (): void {
     Route::post('/ingestions/{ingestion}/commit', [ServiceIngestionController::class, 'commit'])->name('ingestions.commit');
     Route::delete('/ingestions/{ingestion}', [ServiceIngestionController::class, 'destroy'])->name('ingestions.destroy');
 
-    // Admin Routes
+    // App-specific Admin Routes (Core Admin routes live in routes/core.php)
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function (): void {
-        Route::get('/', fn () => redirect()->route('admin.users.index'))->name('index');
-        Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
-        Route::post('/users', [AdminUserController::class, 'store'])->name('users.store');
-        Route::patch('/users/{user}/toggle-admin', [AdminUserController::class, 'toggleAdmin'])->name('users.toggle-admin');
-        Route::patch('/users/{user}/reset-password', [AdminUserController::class, 'resetPassword'])->name('users.reset-password');
-        Route::delete('/users/{user}', [AdminUserController::class, 'destroy'])->name('users.destroy');
-        Route::get('/login-logs', [AdminLoginLogController::class, 'index'])->name('login-logs.index');
         Route::get('/integrations', [AdminIntegrationController::class, 'index'])->name('integrations.index');
         Route::post('/integrations/carjam/oauth/start', [AdminIntegrationController::class, 'startOAuth'])->name('integrations.carjam.oauth-start');
         Route::get('/integrations/carjam/oauth/callback', [AdminIntegrationController::class, 'oauthCallback'])->name('integrations.carjam.callback');
         Route::post('/integrations/carjam/credentials', [AdminIntegrationController::class, 'saveCredentials'])->name('integrations.carjam.credentials');
         Route::post('/integrations/carjam/test', [AdminIntegrationController::class, 'test'])->name('integrations.carjam.test');
         Route::delete('/integrations/carjam', [AdminIntegrationController::class, 'disconnect'])->name('integrations.carjam.disconnect');
-        Route::get('/about', [AdminAboutController::class, 'index'])->name('about');
     });
 });

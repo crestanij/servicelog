@@ -1,4 +1,3 @@
-import Auth from './Auth'
 import DashboardController from './DashboardController'
 import VehicleController from './VehicleController'
 import PlateLookupController from './PlateLookupController'
@@ -10,8 +9,7 @@ import WorkshopController from './WorkshopController'
 import ServiceIngestionController from './ServiceIngestionController'
 import Admin from './Admin'
 const Controllers = {
-    Auth: Object.assign(Auth, Auth),
-DashboardController: Object.assign(DashboardController, DashboardController),
+    DashboardController: Object.assign(DashboardController, DashboardController),
 VehicleController: Object.assign(VehicleController, VehicleController),
 PlateLookupController: Object.assign(PlateLookupController, PlateLookupController),
 OdometerReadingController: Object.assign(OdometerReadingController, OdometerReadingController),

@@ -73,4 +73,9 @@ return [
         'carjam_test_mode' => (bool) env('CARJAM_TEST_MODE', false),
     ],
 
+
+    'backups' => [
+        'path' => env('BACKUP_DIR'),
+    ],
+
 ];
